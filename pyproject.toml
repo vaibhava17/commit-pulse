@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "commit-pulse"
+version = "0.1.0"
+description = "Who writes your commits: you, your AI agents or your automation. Stats and SVG charts from GitHub or local git."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "Vaibhav Agarwal"}]
+keywords = ["git", "github", "ai-agents", "developer-productivity", "commits", "charts"]
+
+[project.scripts]
+commit-pulse = "commit_pulse.cli:main"
+
+[tool.setuptools]
+packages = ["commit_pulse"]

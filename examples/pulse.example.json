@@ -1,0 +1,25 @@
+{
+  "_comment": "Copy to pulse.json and edit. Rules are checked top to bottom; the first match wins. Fields: author_name, author_email, committer_name (exact, case-insensitive, string or list) and author_name_regex, author_email_regex, committer_name_regex, message_regex (regex, case-insensitive). All fields in one rule must match.",
+  "owner": "your-github-username",
+  "kind": "user",
+  "since": "2026-01-01",
+  "until": null,
+  "timezone": "+05:30",
+  "include_private": true,
+  "include_forks": false,
+  "exclude_repos": [],
+  "merge_label": "merge",
+  "default_label": "other",
+  "rules": [
+    {"label": "automation", "message_regex": "^(nightly backup|daily batch:|chore\\(deps\\)|bump )", "comment": "scheduled jobs and bots"},
+    {"label": "automation", "author_name_regex": "\\[bot\\]$"},
+    {"label": "agents", "author_name": ["my-agent-server"], "comment": "the git user.name your agents commit with"},
+    {"label": "agents", "author_email_regex": "@agents\\.example\\.com$"},
+    {"label": "me", "author_name": ["Your Name", "yourname"]}
+  ],
+  "labels": {
+    "me": {"name": "me", "color": "#d4a72c"},
+    "agents": {"name": "agents", "color": "#2fa39a"},
+    "automation": {"name": "automation", "color": "#8a8f98"}
+  }
+}

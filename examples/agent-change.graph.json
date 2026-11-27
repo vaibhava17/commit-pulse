@@ -1,0 +1,33 @@
+{
+  "title": "One change, end to end",
+  "subtitle": "Agents commit; a reviewer gates; nothing reaches main without a clean review.",
+  "width": 900,
+  "lanes": [
+    {"id": "main", "label": "main", "color": "#c9ccd1"},
+    {"id": "branch", "label": "agent branch", "color": "#2fa39a"},
+    {"id": "review", "label": "review", "color": "#d4a72c"}
+  ],
+  "edges": [
+    {"from": ["main", 150], "to": ["main", 870]},
+    {"from": ["main", 200], "to": ["branch", 260]},
+    {"from": ["branch", 260], "to": ["branch", 690]},
+    {"from": ["branch", 690], "to": ["main", 720]},
+    {"from": ["branch", 450], "to": ["review", 490], "dashed": true, "width": 2.5},
+    {"from": ["review", 490], "to": ["review", 540], "dashed": true, "width": 2.5},
+    {"from": ["review", 540], "to": ["branch", 580], "dashed": true, "width": 2.5, "color_lane": "review"}
+  ],
+  "nodes": [
+    {"lane": "main", "x": 200, "label": "issue filed", "sub": "by an agent or me"},
+    {"lane": "branch", "x": 290, "label": "fix", "sub": "tests first"},
+    {"lane": "branch", "x": 350, "label": "fix"},
+    {"lane": "branch", "x": 410, "label": "docs"},
+    {"lane": "review", "x": 515, "label": "review: 1 medium", "sub": "findings by severity"},
+    {"lane": "branch", "x": 600, "label": "fix round 1"},
+    {"lane": "branch", "x": 660, "label": "re-review: clean", "above": true},
+    {"lane": "main", "x": 720, "label": "merge", "sub": "squash"},
+    {"lane": "main", "x": 825, "label": "deploy + verify", "sub": "live check"}
+  ],
+  "footer": [
+    "≤ 3 fix rounds, then it comes to a human. Leftover nits go to a backlog issue, not a new loop."
+  ]
+}
